@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Utopia (AU/AUJ) | Dispatch & AU Log</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="badge">AU / AUJ</span>
+      <h1>AIR UTOPIA <small>HUB: RCTP</small></h1>
+    </div>
+    <div id="user-controls" class="hidden">
+      <span id="user-badge" class="role-pill">PILOT</span>
+      <span id="user-name"></span>
+      <button id="btn-logout" class="btn btn-outline">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- LOGIN / REGISTER SCREEN -->
+  <main id="auth-view" class="container center-box">
+    <div class="card auth-card" style="text-align: left;">
+      <h2 style="text-align:center; margin-top:0;">Air Utopia Operations</h2>
+      <p class="muted" style="text-align:center;">Sign in or register a pilot account for <strong>AU Log</strong>.</p>
+
+      <form id="auth-form">
+        <label>Email Address</label>
+        <input type="email" id="auth-email" placeholder="pilot@gmail.com" required />
+
+        <label>Pilot Name / Callsign (Required for Registration)</label>
+        <input type="text" id="auth-name" placeholder="e.g. Capt. Alex / AU012" />
+
+        <label>Password / PIN</label>
+        <input type="password" id="auth-password" placeholder="Enter password" required />
+
+        <div class="row" style="margin-top: 1rem;">
+          <button type="submit" id="btn-login" class="btn btn-primary">Sign In</button>
+          <button type="button" id="btn-register" class="btn btn-outline">Register</button>
+        </div>
+      </form>
+      <p id="auth-error" style="color: var(--danger); font-size: 0.85rem; margin-top: 0.75rem;"></p>
+    </div>
+  </main>
+
+  <!-- KICKED SCREEN -->
+  <main id="kicked-view" class="container center-box hidden">
+    <div class="card auth-card border-danger">
+      <h2>Access Revoked</h2>
+      <p>Your pilot credentials have been removed from the Air Utopia server by an Administrator.</p>
+    </div>
+  </main>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="dashboard-view" class="container hidden">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-aulog">AU Log (Pilot)</button>
+      <button class="tab-btn hidden" id="nav-dispatch" data-tab="tab-dispatch">Dispatch Center</button>
+      <button class="tab-btn hidden" id="nav-admin" data-tab="tab-admin">Admin Roster</button>
+      <a id="link-tracker" href="https://maxhuang0220-glitch.github.io/air-utopia-tracker/" target="_blank" class="tab-btn radar-link hidden">
+        Open AU Flight Tracker ↗
+      </a>
+    </nav>
+
+    <!-- TAB 1: AU LOG (PILOT) -->
+    <section id="tab-aulog" class="tab-content active">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Assigned Dispatches</h3>
+          <p class="muted">Verify your flight plan before launching the AU Flight Tracker.</p>
+          <div id="pilot-flight-list" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <h3>2. Active Flight & AU Tracker Link</h3>
+          <div id="active-flight-box">
+            <p class="muted">No verified flight active. Select and verify a dispatch on the left.</p>
+          </div>
+          <hr style="border-color: var(--border); margin: 1.5rem 0;" />
+          <h4>My Completed Flight Logs (Cloud)</h4>
+          <div id="pilot-history-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DISPATCHER PANEL -->
+    <section id="tab-dispatch" class="tab-content hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Create New Dispatch</h3>
+          <form id="dispatch-form">
+            <label>Callsign (AU / AUJ)</label>
+            <input type="text" id="disp-callsign" placeholder="AU102" required />
+
+            <label>Aircraft Registration (UT-xxx)</label>
+            <input type="text" id="disp-reg" placeholder="UT-881" pattern="UT-[0-9A-Za-z]{3}" required />
+
+            <label>Aircraft Type</label>
+            <input type="text" id="disp-aircraft" placeholder="B77W / A359" required />
+
+            <div class="row">
+              <div>
+                <label>Departure (ICAO)</label>
+                <input type="text" id="disp-dep" value="RCTP" maxlength="4" required />
+              </div>
+              <div>
+                <label>Arrival (ICAO)</label>
+                <input type="text" id="disp-arr" placeholder="RJTT" maxlength="4" required />
+              </div>
+            </div>
+
+            <label>Route</label>
+            <input type="text" id="disp-route" placeholder="RCTP DCT BAKER A1 LEKNO RJTT" required />
+
+            <label>Assign Pilot</label>
+            <select id="disp-pilot" required></select>
+
+            <button type="submit" class="btn btn-primary full-width">Dispatch Flight</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Active & Scheduled Dispatches</h3>
+          <div id="dispatcher-flight-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ADMIN ROSTER -->
+    <section id="tab-admin" class="tab-content hidden">
+      <div class="card">
+        <h3>Server Roster & Role Assignment</h3>
+        <div class="add-pilot-bar">
+          <input type="email" id="admin-add-email" placeholder="Pilot Email..." />
+          <input type="text" id="admin-add-name" placeholder="Pilot Callsign / Name" />
+          <input type="text" id="admin-add-pass" placeholder="Temp Password" />
+          <button id="btn-add-pilot" class="btn btn-primary">Add Pilot</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pilot / User</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-user-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
