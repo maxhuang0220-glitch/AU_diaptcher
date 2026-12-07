@@ -1,0 +1,26 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { margin: 0; background: #090d16; color: #f1f5f9; height: 100vh; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+.radar-header {
+  height: 52px; background: #0f172a; border-bottom: 1px solid #1e293b;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem;
+}
+.tag { background: #38bdf8; color: #000; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 8px; }
+
+.radar-layout { display: flex; flex: 1; overflow: hidden; }
+.sidebar { width: 340px; background: #0f172a; border-right: 1px solid #1e293b; padding: 1rem; overflow-y: auto; }
+#map { flex: 1; height: 100%; background: #090d16; }
+
+.flight-card {
+  background: #1e293b; border-left: 4px solid #38bdf8; padding: 0.75rem;
+  border-radius: 4px; margin-bottom: 0.75rem; cursor: pointer;
+}
+.flight-card.archived { border-left-color: #64748b; opacity: 0.85; cursor: default; }
+.flight-card small { color: #94a3b8; display: block; margin-top: 4px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(9, 13, 22, 0.95); z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal { background: #1e293b; padding: 2rem; border-radius: 8px; max-width: 420px; text-align: center; border: 1px solid #38bdf8; }
